@@ -186,4 +186,6 @@ auralpaths()
 for f in ('index.html', 'draven.html', 'showmaker.html', 'about.html', 'auralpaths.html'):   # self-check
     s = (ROOT / f).read_text(encoding='utf-8')
     assert 'releases/download/v' in s and 'Dong-Gyun' not in s and 'auralpaths.html' in s, f
+BASE = 'https://dlrjtt1.github.io/labo1557/'
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{f}</loc></url>\n' for f in ('', 'draven.html', 'showmaker.html', 'auralpaths.html', 'about.html')) + '</urlset>\n', encoding='utf-8')
 print('built', VERS)
