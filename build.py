@@ -131,7 +131,7 @@ def about():
 <p>That is the speed LABO 1557 wants for mixing: anyone, faster than anyone. It is also where <a href="draven.html">DRAVEN</a> got its name.</p>
 <p>Everything here is free. There are no sales, no donations and no advertising, no registration, no licence keys and no trial limits.</p>
 <h2 id="who">Who makes it</h2>
-<p>LABO 1557 is one person. I am a research student in Music and Sound Creation at Tokyo University of the Arts, starting graduate school there in April 2027.</p>
+<p>LABO 1557 is one person. I am a student in Music and Sound Creation at Tokyo University of the Arts.</p>
 <p>It started in live sound reinforcement in Korea, where listeners told us that the singer seemed to come from the loudspeakers instead of the stage. That question became my research: the precedence effect and its buildup, delayed sound reinforcement, localization and concert-hall acoustics. My first listening study, on the time and level differences between direct and reinforced sound, received an excellent-presentation award from the Acoustical Society of Korea.</p>
 <p>The tools here come out of that work and out of my own mixing: <a href="draven.html">DRAVEN</a> and <a href="showmaker.html">SHOWMAKER</a> for the studio, <a href="auralpaths.html">AuralPaths</a> for the hall.</p>
 <h2 id="how">How the tools are made</h2>
