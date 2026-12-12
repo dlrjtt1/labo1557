@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAVEN - LABO 1557</title>
+<meta name="description" content="DRAVEN by LABO 1557: a free audio plug-in (VST3 / AU / Standalone).">
+<link rel="icon" href="assets/icon-draven.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="p-draven" id="top">
+<div class="shell">
+ <div class="top">
+  <a class="tm" href="./">LABO<span>&bull;</span>1557</a>
+  <form class="go" onsubmit="location.href=this.p.value;return false">&raquo;
+   <select name="p" aria-label="Select page"><option value="./">Select plug-in</option><option value="draven.html">DRAVEN</option><option value="showmaker.html">SHOWMAKER</option></select>
+   <button type="submit">GO!</button></form>
+ </div>
+ <div class="cols">
+  <div class="left">
+   <div class="lp">
+    <a class="mark" href="./"><img src="assets/labo1557.svg" alt="LABO 1557" width="108" height="108"></a>
+    <h4>Home</h4><a href="./">Welcome</a>
+    <h4>Plug-ins</h4><a class="on" href="draven.html">DRAVEN</a><a href="showmaker.html">SHOWMAKER</a>
+   </div>
+   <div class="lo">
+    <h4>On this page</h4><a href="#en-download">Download</a><a href="#en-install">Installation and first launch</a><a href="#en-terms">Terms of use</a><a href="#en-notice">Third-party notices</a><a href="#en-limits">Things to note</a><a href="#en-refs">References</a><h4>Downloads</h4><a href="https://github.com/dlrjtt1/draven-releases/releases/download/v0.12.0/DRAVEN-0.12.0-Windows-Setup.exe">DRAVEN for Windows</a><a href="https://github.com/dlrjtt1/draven-releases/releases/download/v0.12.0/DRAVEN-0.12.0-macOS.pkg">DRAVEN for macOS</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases/download/v0.8.0/SHOWMAKER-0.8.0-Windows-Setup.exe">SHOWMAKER for Windows</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases/download/v0.8.0/SHOWMAKER-0.8.0-macOS.pkg">SHOWMAKER for macOS</a>
+    <h4>Release notes</h4><a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a>
+   </div>
+  </div>
+  <div class="right">
+   <div class="band"><a class="banner" href="./"><b>LABO 1557</b><i>Free audio plug-ins that help with mixing</i></a></div>
+   <div class="main">
+<div class="doc">
+    <p class="hatnote">DRAVEN is a plug-in made in <a href="./">LABO 1557</a>, a personal project. It is <b>distributed free of charge</b>; there are no sales, donations or advertising.</p>
+    <aside class="infobox" aria-label="Infobox">
+     <div class="ib-title">DRAVEN<small>Dynamic Reference Analysis and Verification Engine for Normalization</small></div>
+     <div class="ib-img"><a href="assets/draven-0.12.0.png"><img src="assets/draven-0.12.0.png" alt="DRAVEN screen" width="1120" height="780" loading="lazy"></a></div>
+     <div class="ib-cap">DRAVEN (0.12.0). Click to enlarge.</div>
+     
+    </aside>
+    <p><b>DRAVEN</b> (Dynamic Reference Analysis and Verification Engine for Normalization) is a tonal-balance analyser plug-in that compares your mix with reference tracks (WAV or MP3, up to four). It shows the frequency balance and a four-band summary, an EQ you edit on the graph (with an optional suggestion), and A/B listening at matched loudness<sup class="ref"><a href="#en-cite-1">[1]</a></sup>. Loudness is measured with the algorithm of ITU-R BS.1770<sup class="ref"><a href="#en-cite-4">[4]</a></sup>. DRAVEN shows differences; it does not decide what sounds good, so always check by ear.</p>
+
+    <h2 id="en-download">Download</h2>
+    <p>The installers are on GitHub Releases. There is no registration, no licence key and no trial limit.</p>
+    <div class="dl-grid">
+     <div class="dl-card">
+      <div class="dl-os">Windows</div>
+      <div class="dl-req">Windows 10 / 11 (64-bit)</div>
+      <code class="dl-file">DRAVEN-0.12.0-Windows-Setup.exe</code>
+      <a class="dl-btn" href="https://github.com/dlrjtt1/draven-releases/releases/download/v0.12.0/DRAVEN-0.12.0-Windows-Setup.exe">Download for Windows</a>
+     </div>
+     <div class="dl-card">
+      <div class="dl-os">macOS</div>
+      <div class="dl-req">macOS 11+ (Apple Silicon / Intel)</div>
+      <code class="dl-file">DRAVEN-0.12.0-macOS.pkg</code>
+      <a class="dl-btn" href="https://github.com/dlrjtt1/draven-releases/releases/download/v0.12.0/DRAVEN-0.12.0-macOS.pkg">Download for macOS</a>
+     </div>
+    </div>
+    <p>All versions and release notes: <a class="ext" href="https://github.com/dlrjtt1/draven-releases/releases">github.com/dlrjtt1/draven-releases/releases</a></p>
+    <h3 id="en-req">Requirements</h3>
+    <ul>
+     <li>Windows: Windows 10 or 11 (64-bit); any VST3 host (REAPER, Cubase, Studio One, Ableton Live, FL Studio, …).</li>
+     <li>macOS: macOS 11 or later, Apple Silicon or Intel; VST3 hosts and Audio Unit hosts (Logic Pro, GarageBand).</li>
+     <li>Session sample rate 44.1 kHz or higher (48 kHz recommended).</li>
+    </ul>
+
+    <h2 id="en-install">Installation and first launch</h2>
+    <p>The installers and the plug-in are not code-signed yet, so the operating system shows a warning the first time.</p>
+    <h3 id="en-install-win">Windows</h3>
+    <ol>
+     <li>Run <code>DRAVEN-0.12.0-Windows-Setup.exe</code>.</li>
+     <li>If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li>
+     <li>Follow the installer. The standalone app is optional.</li>
+    </ol>
+    <p>Installed to: VST3 plug-in <code>C:\Program Files\Common Files\VST3\DRAVEN.vst3</code>; standalone <code>C:\Program Files\LABO 1557\DRAVEN\DRAVEN.exe</code> (if chosen). Uninstall: Settings › Apps › DRAVEN › Uninstall.</p>
+    <h3 id="en-install-mac">macOS (unsigned-installer warning)</h3>
+    <ol>
+     <li>Double-click <code>DRAVEN-0.12.0-macOS.pkg</code>.</li>
+     <li>macOS says it cannot verify the developer.
+      <ul>
+       <li>macOS 15 (Sequoia) or later: click <b>Done</b>, open System Settings › Privacy &amp; Security, scroll down, click <b>Open Anyway</b> next to the DRAVEN message and confirm with your password.</li>
+       <li>macOS 14 or earlier: Control-click (right-click) the .pkg, choose <b>Open</b>, then <b>Open</b> again.</li>
+      </ul>
+     </li>
+     <li>Follow the installer.</li>
+    </ol>
+    <p>Installed to: <code>/Library/Audio/Plug-Ins/VST3/DRAVEN.vst3</code>, <code>/Library/Audio/Plug-Ins/Components/DRAVEN.component</code>, <code>/Applications/DRAVEN.app</code>. If your DAW says the plug-in is "damaged" or will not load it, paste this line into Terminal (it asks for your password), then restart the DAW:</p>
+    <pre class="cmd">sudo xattr -dr com.apple.quarantine "/Library/Audio/Plug-Ins/VST3/DRAVEN.vst3" "/Library/Audio/Plug-Ins/Components/DRAVEN.component" "/Applications/DRAVEN.app"</pre>
+    <p>Uninstall: delete the three items above.</p>
+    <h3 id="en-firstrun">First use</h3>
+    <ol>
+     <li>If DRAVEN does not appear in your DAW, rescan plug-ins (it is listed as "DRAVEN" by "LABO 1557").</li>
+     <li>Insert DRAVEN as the <b>last</b> plug-in on your master bus.</li>
+     <li>In REFERENCES (left), click <b>+ add reference</b> or drag a WAV/MP3 file onto a slot. Up to 4 references; click a slot to compare with it. Drag on the waveform to analyse only a section (e.g. a chorus).</li>
+     <li>Play your song. In the black header under "Your mix", choose <b>Live 3 s</b> (follows the last 3 seconds) or <b>Capture</b> (averages everything played since Reset; best for comparing a whole section).</li>
+     <li>Read the graph and BALANCE on the right (navy: your mix; red: the selected reference; faint: the other references; dashed: EQ). Each band shows your mix minus the reference; a black tag means more than 1.5 dB off.</li>
+     <li>In LISTEN (left), use <b>MIX / REF</b> to switch to the selected reference at matched loudness. Click a BALANCE row to solo that band.</li>
+     <li>EQ: double-click the graph to add a band, drag to move it, use the mouse wheel for Q. <b>Suggest EQ</b> fits a correction to the current difference (Undo restores). The <b>EQ</b> page in the yellow strip shows all eight bands under the graph. Tilt, Freeze and View (including UI size) are also in the yellow strip. <b>Help</b> lists all shortcuts.</li>
+    </ol>
+
+    <h2 id="en-terms">Terms of use</h2>
+    <ol>
+     <li>DRAVEN is distributed free of charge. You may use it free of charge for personal and commercial purposes (for example, releasing or selling music you made while using DRAVEN).</li>
+     <li>You may not sell DRAVEN itself or redistribute it for a fee. When telling others about it, please share a link to this page rather than the installer file.</li>
+     <li>DRAVEN is provided "as is", without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose and freedom from errors.</li>
+     <li>To the maximum extent permitted by law, the developer is not liable for any damage arising from the use of, or inability to use, DRAVEN (including loss of data or work and system problems).</li>
+     <li>Third-party components included in DRAVEN are subject to their own licences (see Third-party notices below).</li>
+     <li>DRAVEN has no function that connects to the internet and does not collect or transmit user information.</li>
+    </ol>
+
+    <h2 id="en-notice">Third-party notices</h2>
+    <p>DRAVEN uses the components below. The full licence texts are in <code>NOTICE.txt</code>, included with the installer<sup class="ref"><a href="#en-cite-1">[1]</a></sup>.</p>
+    <div class="tbl-wrap"><table class="wikitable">
+     <thead><tr><th>Component</th><th>Use</th><th>Licence</th></tr></thead>
+     <tbody>
+      <tr><td>JUCE 8.0.15</td><td>Plug-in framework</td><td>JUCE 8 EULA (Starter)<sup class="ref"><a href="#en-cite-2">[2]</a></sup></td></tr>
+      <tr><td>VST 3 SDK 3.8.0</td><td>VST3 plug-in interface</td><td>MIT<sup class="ref"><a href="#en-cite-3">[3]</a></sup></td></tr>
+      <tr><td>AudioUnitSDK</td><td>Audio Unit (macOS)</td><td>Apache 2.0</td></tr>
+      <tr><td>dr_mp3 0.7.3, dr_wav 0.14.5 (dr_libs)</td><td>Reading MP3 and WAV</td><td>Unlicense / MIT-0</td></tr>
+      <tr><td>DejaVu Sans</td><td>UI font</td><td>Bitstream Vera Fonts License</td></tr>
+      <tr><td>zlib, pnglib, jpeglib, FLAC, Ogg Vorbis, SheenBidi</td><td>Components included in JUCE and built with it</td><td>zlib / IJG / BSD / Apache 2.0</td></tr>
+     </tbody>
+    </table></div>
+    <p>VST is a trademark of Steinberg Media Technologies GmbH.</p>
+
+    <h2 id="en-limits">Things to note</h2>
+    <ul>
+     <li>The installers and the plug-in are not code-signed or notarised (see the installation notes above).</li>
+     <li>No AAX (Pro Tools) format.</li>
+     <li>At a low session sample rate (often a Bluetooth headset with its microphone active), the graph stops around 12 kHz. Switch the audio device to 44.1/48 kHz.</li>
+     <li>Reference playback (REF) is never included in an offline bounce/render.</li>
+     <li>Switching to another reference while on REF: you hear your mix for a moment (about 1–2 s for a full song) while it is prepared, then the new reference fades in.</li>
+     <li>A reference file moved since the last session is shown in red; click it and choose <b>Locate…</b>.</li>
+     <li>Support is limited to what one person can offer; updates and replies are not guaranteed. Please report problems by <a href="mailto:donggyun0920@gmail.com">e-mail</a>.</li>
+    </ul>
+
+    <h2 id="en-refs">References</h2>
+    <div class="refs"><ol>
+     <li id="en-cite-1"><a class="up" href="#top-en">↑</a><cite>LABO 1557, "DRAVEN" installation notes and third-party notices (<code>NOTICE.txt</code> in the installer).</cite> <a class="ext" href="https://github.com/dlrjtt1/draven-releases/releases/tag/v0.12.0">https://github.com/dlrjtt1/draven-releases/releases/tag/v0.12.0</a></li>
+     <li id="en-cite-2"><a class="up" href="#top-en">↑</a><cite>JUCE, "JUCE 8 End User Licence Agreement".</cite> <a class="ext" href="https://juce.com/legal/juce-8-licence/">https://juce.com/legal/juce-8-licence/</a></li>
+     <li id="en-cite-3"><a class="up" href="#top-en">↑</a><cite>Steinberg Media Technologies, "VST 3 License".</cite> <a class="ext" href="https://steinbergmedia.github.io/vst3_dev_portal/pages/VST+3+Licensing/VST3+License">https://steinbergmedia.github.io/vst3_dev_portal/pages/VST+3+Licensing/VST3+License</a></li>
+     <li id="en-cite-4"><a class="up" href="#top-en">↑</a><cite>ITU-R, "Recommendation BS.1770: Algorithms to measure audio programme loudness and true-peak audio level".</cite> <a class="ext" href="https://www.itu.int/rec/R-REC-BS.1770">https://www.itu.int/rec/R-REC-BS.1770</a></li>
+    </ol></div>
+   </div>
+    <p class="totop"><a href="#top">Back to top of page</a></p>
+   </div>
+  </div>
+ </div>
+ <div class="foot">All plug-ins are distributed free of charge and provided "as is", without warranty of any kind.<br>Pictures: Beethoven by J. K. Stieler (1820) and The Scream by E. Munch (1893), public domain, via Wikimedia Commons.<br>&copy; LABO 1557. VST is a trademark of Steinberg Media Technologies GmbH.</div>
+</div>
+</body></html>
