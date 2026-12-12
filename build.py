@@ -45,7 +45,7 @@ def frame(page, title, desc, body, toc=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="icon" href="assets/icon-{'showmaker' if page == 'showmaker' else 'draven'}.png">
+<link rel="icon" href="assets/icon-{page if page in PRODUCTS else 'labo1557'}.png">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="p-{page}" id="top">
