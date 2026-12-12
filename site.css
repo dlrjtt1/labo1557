@@ -4,7 +4,7 @@ html{background:#fff}
 body{margin:0;font:11px/1.45 Verdana,Geneva,sans-serif;color:#000}
 a{color:var(--link)}a:hover{color:var(--wine)}
 img{max-width:100%;height:auto;border:0}
-.shell{width:760px;max-width:100%}
+.shell{width:760px;max-width:100%;margin:0 auto}
 
 .top{display:flex;justify-content:space-between;align-items:center;padding:3px 8px 3px 12px;background:#000;color:#fff}
 .tm{font:bold 17px/1 Arial,Helvetica,sans-serif;letter-spacing:1px;color:#0cf;text-decoration:none}
