@@ -70,7 +70,7 @@ def frame(page, title, desc, body, toc=''):
    </div>
   </div>
   <div class="right">
-   <div class="band"><a class="banner" href="./"><b>LABO 1557</b><i>Free audio plug-ins and tools</i></a></div>
+   <div class="band"><a class="banner" href="./"><b>LABO 1557</b><i>Mixing for anyone, faster than anyone.</i></a></div>
    <div class="main">
 {body}
     <p class="totop"><a href="#top">Back to top of page</a></p>
