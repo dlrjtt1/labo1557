@@ -77,7 +77,7 @@ def frame(page, title, desc, body, toc=''):
    </div>
   </div>
  </div>
- <div class="foot">All plug-ins are distributed free of charge and provided "as is", without warranty of any kind.<br>Pictures: Beethoven by J. K. Stieler (1820) and The Scream by E. Munch (1893), public domain, via Wikimedia Commons.<br>&copy; LABO 1557. VST is a trademark of Steinberg Media Technologies GmbH.</div>
+ <div class="foot">All plug-ins are distributed free of charge and provided "as is", without warranty of any kind.<br>Problems or questions: <a href="mailto:donggyun0920@gmail.com">donggyun0920@gmail.com</a><br>Pictures: Beethoven by J. K. Stieler (1820) and The Scream by E. Munch (1893), public domain, via Wikimedia Commons.<br>&copy; LABO 1557. VST is a trademark of Steinberg Media Technologies GmbH.</div>
 </div>
 </body></html>
 '''
@@ -138,6 +138,8 @@ def about():
 <p>Each page says what the tool measures or does and what has not been tested. None of them replaces listening: always check by ear.</p>
 <h2 id="dl">Where the files are</h2>
 <p>Installers are on GitHub Releases: <a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a>, <a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a>. AuralPaths needs no installation; its source is on <a href="https://github.com/dlrjtt1/AuralPaths">GitHub</a>.</p>
+<h2 id="contact">Contact</h2>
+<p>Found a problem in a plug-in or a tool, or have a question? Write to <a href="mailto:donggyun0920@gmail.com">donggyun0920@gmail.com</a>. Please say which tool and version, your system (Windows or macOS and its version) and your DAW. LABO 1557 is one person, so a reply may take a while.</p>
 </div>"""
     toc = '<h4>On this page</h4>' + ''.join(f'<a href="#{i}">{t}</a>' for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body))
     (ROOT / 'about.html').write_text(frame('about', 'About LABO 1557', 'About LABO 1557: a personal project that makes free audio plug-ins and tools.', body, toc), encoding='utf-8')
