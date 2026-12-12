@@ -113,3 +113,7 @@ sup.ref{font-size:8px}
  .colR{border-left:0;padding:10px 0 0}.newsbar{margin-left:-12px}
  .infobox{float:none;width:auto;margin:0 0 10px}
 }
+
+/* computer screens: scale the whole fixed-width page up instead of leaving it tiny in the corner */
+@media (min-width:1000px){.shell{zoom:1.25}}
+@media (min-width:1400px){.shell{zoom:1.5}}
