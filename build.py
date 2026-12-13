@@ -100,6 +100,7 @@ def home():
 <div class="two">
  <div class="colL">
   <h2>Features</h2>
+  <a class="feat" href="doran.html"><img src="assets/doran-{VERS['doran']}.png" alt="DORAN {VERS['doran']}"><span class="ft"><i>New: a compressor that</i><b>SETS<br>ITSELF</b><i>press LEARN and play</i> <span class="btn">more</span></span></a>
   <a class="feat" href="draven.html"><img src="assets/draven-{d}.png" alt="DRAVEN {d}"><span class="ft"><i>Check your mix against</i><b>4 REFERENCE<br>TRACKS</b><i>in one window</i> <span class="btn">more</span></span></a>
   <div class="newsbar">news</div>
   <ul class="news">
