@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).parent
 PRODUCTS = {
     'draven': {'name': 'DRAVEN', 'repo': 'draven-releases'},
     'showmaker': {'name': 'SHOWMAKER', 'repo': 'showmaker-releases'},
+    'doran': {'name': 'DORAN', 'repo': 'doran-releases'},
 }
 
 def read(key):
@@ -53,7 +54,7 @@ def frame(page, title, desc, body, toc=''):
  <div class="top">
   <a class="tm" href="./">LABO<span>&bull;</span>1557</a>
   <form class="go" onsubmit="location.href=this.p.value;return false">&raquo;
-   <select name="p" aria-label="Select page"><option value="./">Select plug-in</option><option value="draven.html">DRAVEN</option><option value="showmaker.html">SHOWMAKER</option><option value="auralpaths.html">AuralPaths</option><option value="about.html">About LABO 1557</option></select>
+   <select name="p" aria-label="Select page"><option value="./">Select plug-in</option><option value="draven.html">DRAVEN</option><option value="showmaker.html">SHOWMAKER</option><option value="doran.html">DORAN</option><option value="auralpaths.html">AuralPaths</option><option value="about.html">About LABO 1557</option></select>
    <button type="submit">GO!</button></form>
  </div>
  <div class="cols">
@@ -61,12 +62,12 @@ def frame(page, title, desc, body, toc=''):
    <div class="lp">
     <a class="mark" href="./"><img src="assets/labo1557.svg" alt="LABO 1557" width="108" height="108"></a>
     <h4>Home</h4><a{on('home')} href="./">Welcome</a><a{on('about')} href="about.html">About LABO 1557</a>
-    <h4>Plug-ins</h4><a{on('draven')} href="draven.html">DRAVEN</a><a{on('showmaker')} href="showmaker.html">SHOWMAKER</a>
+    <h4>Plug-ins</h4><a{on('draven')} href="draven.html">DRAVEN</a><a{on('showmaker')} href="showmaker.html">SHOWMAKER</a><a{on('doran')} href="doran.html">DORAN</a>
     <h4>Web tools</h4><a{on('auralpaths')} href="auralpaths.html">AuralPaths</a>
    </div>
    <div class="lo">
     {toc}<h4>Downloads</h4>{downloads}
-    <h4>Release notes</h4><a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a>
+    <h4>Release notes</h4><a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a><a href="https://github.com/dlrjtt1/doran-releases/releases">DORAN</a>
    </div>
   </div>
   <div class="right">
@@ -102,6 +103,7 @@ def home():
   <a class="feat" href="draven.html"><img src="assets/draven-{d}.png" alt="DRAVEN {d}"><span class="ft"><i>Check your mix against</i><b>4 REFERENCE<br>TRACKS</b><i>in one window</i> <span class="btn">more</span></span></a>
   <div class="newsbar">news</div>
   <ul class="news">
+   <li>New: DORAN {VERS['doran']}, a compressor that sets itself. Press LEARN, play, done. Get it <a href="doran.html#en-download">here</a>! <small>(12/13/2026)</small></li>
    <li>DRAVEN {d} is out with a new interface: black header, yellow menu strip and red bars. Download it <a href="draven.html#en-download">here</a>! <small>(12/12/2026)</small></li>
    <li>SHOWMAKER {s} is out too, with four tabs at the bottom: Align, Space, Width and More. Get it <a href="showmaker.html#en-download">here</a>! <small>(12/12/2026)</small></li>
    <li>Both standalone apps now have their own icon. <small>(12/12/2026)</small></li>
@@ -122,7 +124,7 @@ def home():
   <p class="r"><b>Windows and macOS</b><br><a href="draven.html#en-download">System requirements</a></p>
  </div>
 </div>'''
-    (ROOT / 'index.html').write_text(frame('home', 'LABO 1557 - free audio plug-ins', 'LABO 1557: free audio plug-ins (DRAVEN, SHOWMAKER).', body), encoding='utf-8')
+    (ROOT / 'index.html').write_text(frame('home', 'LABO 1557 - free audio plug-ins', 'LABO 1557: free audio plug-ins (DRAVEN, SHOWMAKER, DORAN).', body), encoding='utf-8')
 
 def about():
     body = f"""<div class="doc">
@@ -133,11 +135,11 @@ def about():
 <h2 id="who">Who makes it</h2>
 <p>LABO 1557 is one person. I am a student in Music and Sound Creation at Tokyo University of the Arts.</p>
 <p>It started in live sound reinforcement in Korea, where listeners told us that the singer seemed to come from the loudspeakers instead of the stage. That question became my research: the precedence effect and its buildup, delayed sound reinforcement, localization and concert-hall acoustics. My first listening study, on the time and level differences between direct and reinforced sound, received an excellent-presentation award from the Acoustical Society of Korea.</p>
-<p>The tools here come out of that work and out of my own mixing: <a href="draven.html">DRAVEN</a> and <a href="showmaker.html">SHOWMAKER</a> for the studio, <a href="auralpaths.html">AuralPaths</a> for the hall.</p>
+<p>The tools here come out of that work and out of my own mixing: <a href="draven.html">DRAVEN</a>, <a href="showmaker.html">SHOWMAKER</a> and <a href="doran.html">DORAN</a> for the studio, <a href="auralpaths.html">AuralPaths</a> for the hall.</p>
 <h2 id="how">How the tools are made</h2>
 <p>Each page says what the tool measures or does and what has not been tested. None of them replaces listening: always check by ear.</p>
 <h2 id="dl">Where the files are</h2>
-<p>Installers are on GitHub Releases: <a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a>, <a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a>. AuralPaths needs no installation; its source is on <a href="https://github.com/dlrjtt1/AuralPaths">GitHub</a>.</p>
+<p>Installers are on GitHub Releases: <a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a>, <a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a>, <a href="https://github.com/dlrjtt1/doran-releases/releases">DORAN</a>. AuralPaths needs no installation; its source is on <a href="https://github.com/dlrjtt1/AuralPaths">GitHub</a>.</p>
 <h2 id="contact">Contact</h2>
 <p>Found a problem in a plug-in or a tool, or have a question? Write to <a href="mailto:donggyun0920@gmail.com">donggyun0920@gmail.com</a>. Please say which tool and version, your system (Windows or macOS and its version) and your DAW. LABO 1557 is one person, so a reply may take a while.</p>
 </div>"""
@@ -183,9 +185,9 @@ for k in PRODUCTS: product_page(k)
 home()
 about()
 auralpaths()
-for f in ('index.html', 'draven.html', 'showmaker.html', 'about.html', 'auralpaths.html'):   # self-check
+for f in ('index.html', 'draven.html', 'showmaker.html', 'doran.html', 'about.html', 'auralpaths.html'):   # self-check
     s = (ROOT / f).read_text(encoding='utf-8')
     assert 'releases/download/v' in s and 'Dong-Gyun' not in s and 'auralpaths.html' in s, f
 BASE = 'https://dlrjtt1.github.io/labo1557/'
-(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{f}</loc></url>\n' for f in ('', 'draven.html', 'showmaker.html', 'auralpaths.html', 'about.html')) + '</urlset>\n', encoding='utf-8')
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{f}</loc></url>\n' for f in ('', 'draven.html', 'showmaker.html', 'doran.html', 'auralpaths.html', 'about.html')) + '</urlset>\n', encoding='utf-8')
 print('built', VERS)
