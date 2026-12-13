@@ -71,7 +71,7 @@ def frame(page, title, desc, body, toc=''):
    </div>
   </div>
   <div class="right">
-   <div class="band"><a class="banner" href="./"><b>LABO 1557</b><i>Mixing for anyone, faster than anyone.</i></a></div>
+   <div class="band"><a class="banner" href="./"><b>LABO 1557</b><i>Why do you finish so fast, LABO 1557?</i></a></div>
    <div class="main">
 {body}
     <p class="totop"><a href="#top">Back to top of page</a></p>
@@ -101,7 +101,6 @@ def home():
  <div class="colL">
   <h2>Features</h2>
   <a class="feat" href="doran.html"><img src="assets/doran-{VERS['doran']}.png" alt="DORAN {VERS['doran']}"><span class="ft"><i>New: a compressor that</i><b>SETS<br>ITSELF</b><i>press LEARN and play</i> <span class="btn">more</span></span></a>
-  <a class="feat" href="draven.html"><img src="assets/draven-{d}.png" alt="DRAVEN {d}"><span class="ft"><i>Check your mix against</i><b>4 REFERENCE<br>TRACKS</b><i>in one window</i> <span class="btn">more</span></span></a>
   <div class="newsbar">news</div>
   <ul class="news">
    <li>New: DORAN {VERS['doran']}, a compressor that sets itself. Press LEARN, play, done. Get it <a href="doran.html#en-download">here</a>! <small>(12/13/2026)</small></li>
