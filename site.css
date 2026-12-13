@@ -71,7 +71,7 @@ ul.news li::before{content:"";position:absolute;left:2px;top:2px;width:7px;heigh
 small{font-size:9px}
 .promo{margin:0 0 10px;padding:6px 8px;border:2px solid #39c;border-radius:10px;font:bold 10px/1.4 Arial,Helvetica,sans-serif}
 .promo b{font-size:12px}
-.spotimg img{display:block;border:1px solid #999}
+.spotimg img{display:block;border:1px solid #000}
 .spotname{margin:3px 0 12px;font:italic bold 13px Arial,Helvetica,sans-serif;text-align:right}
 .spotname a{color:var(--plum);text-decoration:none}
 .res{position:relative;margin:8px 0 8px;padding-bottom:1px;border-bottom:8px solid #c5c535;font:bold 19px/1.1 Arial,Helvetica,sans-serif}
