@@ -10,6 +10,7 @@ PRODUCTS = {
     'draven': {'name': 'DRAVEN', 'repo': 'draven-releases'},
     'showmaker': {'name': 'SHOWMAKER', 'repo': 'showmaker-releases'},
     'doran': {'name': 'DORAN', 'repo': 'doran-releases'},
+    'bdd': {'name': 'Big Distortion Daddy', 'repo': 'bdd-releases', 'file': 'BigDistortionDaddy'},   # file: installer name when it differs from the product name
 }
 
 def read(key):
@@ -23,8 +24,10 @@ def main_en(key):
     assert not re.search(r'Dong-Gyun', s), key
     return s
 
+def fname(key): return PRODUCTS[key].get('file', PRODUCTS[key]['name'])
+
 def version(key):
-    m = re.search(PRODUCTS[key]['name'] + r'-(\d+\.\d+\.\d+)-macOS\.pkg', read(key))
+    m = re.search(fname(key) + r'-(\d+\.\d+\.\d+)-macOS\.pkg', read(key))
     assert m, key
     return m.group(1)
 
@@ -35,7 +38,7 @@ MAINS = {k: main_en(k) for k in PRODUCTS}
 
 def dl(k, f):
     p = PRODUCTS[k]
-    return f'https://github.com/dlrjtt1/{p["repo"]}/releases/download/v{VERS[k]}/{p["name"]}-{VERS[k]}-{f}'
+    return f'https://github.com/dlrjtt1/{p["repo"]}/releases/download/v{VERS[k]}/{fname(k)}-{VERS[k]}-{f}'
 
 def frame(page, title, desc, body, toc=''):
     on = lambda p: ' class="on"' if p == page else ''
@@ -54,7 +57,7 @@ def frame(page, title, desc, body, toc=''):
  <div class="top">
   <a class="tm" href="./">LABO<span>&bull;</span>1557</a>
   <form class="go" onsubmit="location.href=this.p.value;return false">&raquo;
-   <select name="p" aria-label="Select page"><option value="./">Select plug-in</option><option value="draven.html">DRAVEN</option><option value="showmaker.html">SHOWMAKER</option><option value="doran.html">DORAN</option><option value="auralpaths.html">AuralPaths</option><option value="about.html">About LABO 1557</option></select>
+   <select name="p" aria-label="Select page"><option value="./">Select plug-in</option><option value="draven.html">DRAVEN</option><option value="showmaker.html">SHOWMAKER</option><option value="doran.html">DORAN</option><option value="bdd.html">Big Distortion Daddy</option><option value="auralpaths.html">AuralPaths</option><option value="about.html">About LABO 1557</option></select>
    <button type="submit">GO!</button></form>
  </div>
  <div class="cols">
@@ -62,12 +65,12 @@ def frame(page, title, desc, body, toc=''):
    <div class="lp">
     <a class="mark" href="./"><img src="assets/labo1557.svg" alt="LABO 1557" width="108" height="108"></a>
     <h4>Home</h4><a{on('home')} href="./">Welcome</a><a{on('about')} href="about.html">About LABO 1557</a>
-    <h4>Plug-ins</h4><a{on('draven')} href="draven.html">DRAVEN</a><a{on('showmaker')} href="showmaker.html">SHOWMAKER</a><a{on('doran')} href="doran.html">DORAN</a>
+    <h4>Plug-ins</h4><a{on('draven')} href="draven.html">DRAVEN</a><a{on('showmaker')} href="showmaker.html">SHOWMAKER</a><a{on('doran')} href="doran.html">DORAN</a><a{on('bdd')} href="bdd.html">Big Distortion Daddy</a>
     <h4>Web tools</h4><a{on('auralpaths')} href="auralpaths.html">AuralPaths</a>
    </div>
    <div class="lo">
     {toc}<h4>Downloads</h4>{downloads}
-    <h4>Release notes</h4><a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a><a href="https://github.com/dlrjtt1/doran-releases/releases">DORAN</a>
+    <h4>Release notes</h4><a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a><a href="https://github.com/dlrjtt1/doran-releases/releases">DORAN</a><a href="https://github.com/dlrjtt1/bdd-releases/releases">Big Distortion Daddy</a>
    </div>
   </div>
   <div class="right">
@@ -100,10 +103,11 @@ def home():
 <div class="two">
  <div class="colL">
   <h2>Features</h2>
-  <a class="feat" href="doran.html"><img src="assets/doran-{VERS['doran']}.png" alt="DORAN {VERS['doran']}"><span class="ft"><i>New: a compressor that</i><b>SETS<br>ITSELF</b><i>press LEARN and play</i> <span class="btn">more</span></span></a>
+  <a class="feat" href="bdd.html"><img src="assets/bdd-{VERS['bdd']}.png" alt="Big Distortion Daddy {VERS['bdd']}"><span class="ft"><i>New: a distortion you</i><b>BUILD FROM<br>NOISES</b><i>25 noises, two drives, LFOs</i> <span class="btn">more</span></span></a>
   <div class="newsbar">news</div>
   <ul class="news">
-   <li>New: DORAN {VERS['doran']}, a compressor that sets itself. Press LEARN, play, done. Get it <a href="doran.html#en-download">here</a>! <small>(12/13/2026)</small></li>
+   <li>New: Big Distortion Daddy {VERS['bdd']}, a distortion you build from noises. Drag an LFO onto a slider and it moves by itself. Get it <a href="bdd.html#en-download">here</a>! <small>(12/18/2026)</small></li>
+   <li>DORAN {VERS['doran']}, a compressor that sets itself. Press LEARN, play, done. Get it <a href="doran.html#en-download">here</a>! <small>(12/13/2026)</small></li>
    <li>DRAVEN {d} is out with a new interface: black header, yellow menu strip and red bars. Download it <a href="draven.html#en-download">here</a>! <small>(12/12/2026)</small></li>
    <li>SHOWMAKER {s} is out too, with four tabs at the bottom: Align, Space, Width and More. Get it <a href="showmaker.html#en-download">here</a>! <small>(12/12/2026)</small></li>
    <li>Both standalone apps now have their own icon. <small>(12/12/2026)</small></li>
@@ -124,7 +128,7 @@ def home():
   <p class="r"><b>Windows and macOS</b><br><a href="draven.html#en-download">System requirements</a></p>
  </div>
 </div>'''
-    (ROOT / 'index.html').write_text(frame('home', 'LABO 1557 - free audio plug-ins', 'LABO 1557: free audio plug-ins (DRAVEN, SHOWMAKER, DORAN).', body), encoding='utf-8')
+    (ROOT / 'index.html').write_text(frame('home', 'LABO 1557 - free audio plug-ins', 'LABO 1557: free audio plug-ins (DRAVEN, SHOWMAKER, DORAN, Big Distortion Daddy).', body), encoding='utf-8')
 
 def about():
     body = f"""<div class="doc">
@@ -135,11 +139,11 @@ def about():
 <h2 id="who">Who makes it</h2>
 <p>LABO 1557 is one person. I am a student in Music and Sound Creation at Tokyo University of the Arts.</p>
 <p>It started in live sound reinforcement in Korea, where listeners told us that the singer seemed to come from the loudspeakers instead of the stage. That question became my research: the precedence effect and its buildup, delayed sound reinforcement, localization and concert-hall acoustics. My first listening study, on the time and level differences between direct and reinforced sound, received an excellent-presentation award from the Acoustical Society of Korea.</p>
-<p>The tools here come out of that work and out of my own mixing: <a href="draven.html">DRAVEN</a>, <a href="showmaker.html">SHOWMAKER</a> and <a href="doran.html">DORAN</a> for the studio, <a href="auralpaths.html">AuralPaths</a> for the hall.</p>
+<p>The tools here come out of that work and out of my own mixing: <a href="draven.html">DRAVEN</a>, <a href="showmaker.html">SHOWMAKER</a>, <a href="doran.html">DORAN</a> and <a href="bdd.html">Big Distortion Daddy</a> for the studio, <a href="auralpaths.html">AuralPaths</a> for the hall.</p>
 <h2 id="how">How the tools are made</h2>
 <p>Each page says what the tool measures or does and what has not been tested. None of them replaces listening: always check by ear.</p>
 <h2 id="dl">Where the files are</h2>
-<p>Installers are on GitHub Releases: <a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a>, <a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a>, <a href="https://github.com/dlrjtt1/doran-releases/releases">DORAN</a>. AuralPaths needs no installation; its source is on <a href="https://github.com/dlrjtt1/AuralPaths">GitHub</a>.</p>
+<p>Installers are on GitHub Releases: <a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a>, <a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a>, <a href="https://github.com/dlrjtt1/doran-releases/releases">DORAN</a>, <a href="https://github.com/dlrjtt1/bdd-releases/releases">Big Distortion Daddy</a>. AuralPaths needs no installation; its source is on <a href="https://github.com/dlrjtt1/AuralPaths">GitHub</a>.</p>
 <h2 id="contact">Contact</h2>
 <p>Found a problem in a plug-in or a tool, or have a question? Write to <a href="mailto:donggyun0920@gmail.com">donggyun0920@gmail.com</a>. Please say which tool and version, your system (Windows or macOS and its version) and your DAW. LABO 1557 is one person, so a reply may take a while.</p>
 </div>"""
@@ -185,9 +189,9 @@ for k in PRODUCTS: product_page(k)
 home()
 about()
 auralpaths()
-for f in ('index.html', 'draven.html', 'showmaker.html', 'doran.html', 'about.html', 'auralpaths.html'):   # self-check
+for f in ('index.html', 'draven.html', 'showmaker.html', 'doran.html', 'bdd.html', 'about.html', 'auralpaths.html'):   # self-check
     s = (ROOT / f).read_text(encoding='utf-8')
     assert 'releases/download/v' in s and 'Dong-Gyun' not in s and 'auralpaths.html' in s, f
 BASE = 'https://dlrjtt1.github.io/labo1557/'
-(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{f}</loc></url>\n' for f in ('', 'draven.html', 'showmaker.html', 'doran.html', 'auralpaths.html', 'about.html')) + '</urlset>\n', encoding='utf-8')
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{f}</loc></url>\n' for f in ('', 'draven.html', 'showmaker.html', 'doran.html', 'bdd.html', 'auralpaths.html', 'about.html')) + '</urlset>\n', encoding='utf-8')
 print('built', VERS)
