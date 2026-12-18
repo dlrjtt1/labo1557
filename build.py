@@ -10,7 +10,7 @@ PRODUCTS = {
     'draven': {'name': 'DRAVEN', 'repo': 'draven-releases'},
     'showmaker': {'name': 'SHOWMAKER', 'repo': 'showmaker-releases'},
     'doran': {'name': 'DORAN', 'repo': 'doran-releases'},
-    'bdd': {'name': 'BDD', 'repo': 'bdd-releases', 'file': 'BigDistortionDaddy'},   # file: installer name when it differs from the product name
+    'bdd': {'name': 'BDD', 'repo': 'bdd-releases'},
 }
 
 def read(key):
@@ -103,7 +103,7 @@ def home():
 <div class="two">
  <div class="colL">
   <h2>Features</h2>
-  <a class="feat" href="bdd.html"><img src="assets/bdd-{VERS['bdd']}.png" alt="BDD {VERS['bdd']}"><span class="ft"><i>New: a distortion you</i><b>BUILD FROM<br>NOISES</b><i>25 noises, two drives, LFOs</i> <span class="btn">more</span></span></a>
+  <a class="feat" href="bdd.html"><img src="assets/bdd-0.2.0.png" alt="BDD {VERS['bdd']}"><span class="ft"><i>New: a distortion you</i><b>BUILD FROM<br>NOISES</b><i>25 noises, two drives, LFOs</i> <span class="btn">more</span></span></a>
   <div class="newsbar">news</div>
   <ul class="news">
    <li>New: BDD (Big Distortion Daddy) {VERS['bdd']}, a distortion you build from noises. Drag an LFO onto a slider and it moves by itself. Get it <a href="bdd.html#en-download">here</a>! <small>(12/18/2026)</small></li>
