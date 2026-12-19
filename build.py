@@ -7,10 +7,10 @@ this script puts it into the site frame. Run: python3 build.py
 import re, pathlib, html
 ROOT = pathlib.Path(__file__).parent
 PRODUCTS = {
-    'draven': {'name': 'DRAVEN', 'repo': 'draven-releases'},
-    'showmaker': {'name': 'SHOWMAKER', 'repo': 'showmaker-releases'},
-    'doran': {'name': 'DORAN', 'repo': 'doran-releases'},
-    'bdd': {'name': 'BDD', 'repo': 'bdd-releases'},
+    'draven': {'name': 'DRAVEN', 'repo': 'draven-releases', 'video': 'uGux4I0rpCo'},
+    'showmaker': {'name': 'SHOWMAKER', 'repo': 'showmaker-releases', 'video': 'eOJryJ6Wd8Y'},
+    'doran': {'name': 'DORAN', 'repo': 'doran-releases', 'video': 'NjB_Ec-66LE'},
+    'bdd': {'name': 'BDD', 'repo': 'bdd-releases', 'video': 'ICf5ElpzKYY'},
 }
 
 def read(key):
@@ -22,6 +22,8 @@ def main_en(key):
     s = re.sub(r'(<aside class="infobox".*?)<table.*?</table>', r'\1', m.group(1), count=1, flags=re.S)   # picture only, no fact table
     s = s.replace(", Dong-Gyun You's personal project", ', a personal project').replace('#/en', '')   # the site does not name the developer
     assert not re.search(r'Dong-Gyun', s), key
+    p = PRODUCTS[key]; at = '<h2 id="en-install">'; assert s.count(at) == 1, key
+    s = s.replace(at, f'<h2 id="en-video">Video</h2>\n    <iframe class="video" src="https://www.youtube-nocookie.com/embed/{p["video"]}" title="{p["name"]} video guide" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>\n    <p>A two-minute walk through {p["name"]}. <a class="ext" href="https://www.youtube.com/watch?v={p["video"]}">Watch on YouTube</a></p>\n\n    ' + at)
     return s
 
 def fname(key): return PRODUCTS[key].get('file', PRODUCTS[key]['name'])
@@ -36,13 +38,8 @@ AP_DOI = 'https://doi.org/10.5281/zenodo.24053629'
 VERS = {k: version(k) for k in PRODUCTS}
 MAINS = {k: main_en(k) for k in PRODUCTS}
 
-def dl(k, f):
-    p = PRODUCTS[k]
-    return f'https://github.com/dlrjtt1/{p["repo"]}/releases/download/v{VERS[k]}/{fname(k)}-{VERS[k]}-{f}'
-
 def frame(page, title, desc, body, toc=''):
     on = lambda p: ' class="on"' if p == page else ''
-    downloads = ''.join(f'<a href="{dl(k, f)}">{p["name"]} for {o}</a>' for k, p in PRODUCTS.items() for f, o in (('Windows-Setup.exe', 'Windows'), ('macOS.pkg', 'macOS')))
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -69,8 +66,7 @@ def frame(page, title, desc, body, toc=''):
     <h4>Web tools</h4><a{on('auralpaths')} href="auralpaths.html">AuralPaths</a>
    </div>
    <div class="lo">
-    {toc}<h4>Downloads</h4>{downloads}
-    <h4>Release notes</h4><a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a><a href="https://github.com/dlrjtt1/doran-releases/releases">DORAN</a><a href="https://github.com/dlrjtt1/bdd-releases/releases">BDD</a>
+    {toc}<h4>Release notes</h4><a href="https://github.com/dlrjtt1/draven-releases/releases">DRAVEN</a><a href="https://github.com/dlrjtt1/showmaker-releases/releases">SHOWMAKER</a><a href="https://github.com/dlrjtt1/doran-releases/releases">DORAN</a><a href="https://github.com/dlrjtt1/bdd-releases/releases">BDD</a>
    </div>
   </div>
   <div class="right">
@@ -106,6 +102,7 @@ def home():
   <a class="feat" href="bdd.html"><img src="assets/bdd-0.2.1.png" alt="BDD {VERS['bdd']}"><span class="ft"><i>New: a distortion you</i><b>BUILD FROM<br>NOISES</b><i>25 noises, two drives, LFOs</i> <span class="btn">more</span></span></a>
   <div class="newsbar">news</div>
   <ul class="news">
+   <li>There is now a short video for every plug-in. Watch them on <a href="https://www.youtube.com/@labo1557">YouTube</a> or on each plug-in's page! <small>(12/19/2026)</small></li>
    <li>New: BDD (Big Distortion Daddy) {VERS['bdd']}, a distortion you build from noises. Drag an LFO onto a slider and it moves by itself. Get it <a href="bdd.html#en-download">here</a>! <small>(12/18/2026)</small></li>
    <li>DORAN {VERS['doran']}, a compressor that sets itself. Press LEARN, play, done. Get it <a href="doran.html#en-download">here</a>! <small>(12/13/2026)</small></li>
    <li>DRAVEN {d} is out with a new interface: black header, yellow menu strip and red bars. Download it <a href="draven.html#en-download">here</a>! <small>(12/12/2026)</small></li>
@@ -191,7 +188,8 @@ about()
 auralpaths()
 for f in ('index.html', 'draven.html', 'showmaker.html', 'doran.html', 'bdd.html', 'about.html', 'auralpaths.html'):   # self-check
     s = (ROOT / f).read_text(encoding='utf-8')
-    assert 'releases/download/v' in s and 'Dong-Gyun' not in s and 'auralpaths.html' in s, f
+    assert 'Dong-Gyun' not in s and 'auralpaths.html' in s, f
+    assert (f[:-5] in PRODUCTS) == ('releases/download/v' in s) == ('youtube-nocookie.com/embed/' in s), f   # downloads and video: on the plug-in pages only
 BASE = 'https://dlrjtt1.github.io/labo1557/'
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{BASE}{f}</loc></url>\n' for f in ('', 'draven.html', 'showmaker.html', 'doran.html', 'bdd.html', 'auralpaths.html', 'about.html')) + '</urlset>\n', encoding='utf-8')
 print('built', VERS)
